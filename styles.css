@@ -65,6 +65,10 @@ body {
     padding: 20px;
     background-color: #333; /* Dark background */
     border-left: 1px solid #444; /* Dark gray border */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 }
 #stats{
     background-color: #ffa500;
@@ -101,21 +105,38 @@ body {
     background-color: #ffa500;
     color: #000;
 }
-.checkBoxContainer{
+.checkBoxContainer {
     display: flex;
-    flex-direction: column; /* Stack buttons vertically */
-    justify-content: center;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 8px;
+}
+
+.checkBoxContainer label {
+    display: grid;
+    grid-template-columns: 1fr 25px;
     align-items: center;
+    width: 100%;
+    text-align: left;
 }
-#checkStartRhymes{
-    background-color: #ffa500;
-    color: #000;
+
+.checkBoxContainer input {
+    justify-self: end;
+    margin: 0;
 }
-#checkEndRhymes{
-    background-color: #ffa500;
-    color: #000;
+
+.checkBoxContainer input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
 }
-#checkMidRhymes{
+
+/* Orange checkboxes */
+#checkStartRhymes,
+#checkEndRhymes,
+#checkMidRhymes,
+#minMidRhymeLength,
+#maxMidRhymeLength {
     background-color: #ffa500;
     color: #000;
 }

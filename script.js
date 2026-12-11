@@ -10,15 +10,23 @@ const consonants = ["b","c","d","f","g","h","j","k","l","ly","m","n","p","s","r"
   // Scroll to top of the main content area
   document.querySelector('.main-content').scrollTop = 0;
   var wasAnalyzed = false
-
+  var minMidRhymeLength = 1;
+  var maxMidRhymeLength = 0;
 // Event listener for the analyze button
 document.getElementById('analyze-btn').addEventListener('click', () => {
-  if (wasAnalyzed == false) {
     const inputText = document.getElementById('text-input').value.replace(/[^a-zA-ZáÁéÉíÍóÓöÖőŐúÚüÜűŰ\s\n]/g  , '');
+    minMidRhymeLength = document.getElementById('minMidRhymeLength').value;
+    maxMidRhymeLength = document.getElementById('maxMidRhymeLength').value;
+    if(minMidRhymeLength>maxMidRhymeLength){
+      maxMidRhymeLength = minMidRhymeLength + 1;
+    } else if(maxMidRhymeLength <= 0 || minMidRhymeLength <=0){
+      minMidRhymeLength = 1;
+      maxMidRhymeLength = 3;
+    }
+    console.log("bruuuuuuh",minMidRhymeLength,maxMidRhymeLength);
     parseText(inputText);
     document.getElementById('results').style.visibility = 'visible'
     wasAnalyzed = true
-  }
 });
 
 //edit button
@@ -62,9 +70,10 @@ function parseText(text){
   let LinesAndSylables = []
   syllableCounts = []
   wordCounts = []
-  detectEndRhymes = true
-  detectStartRhymes = true
-  detectInLineRhymes = true
+  detectEndRhymes = document.getElementById('checkEndRhymes').checked;
+  detectStartRhymes = document.getElementById('checkStartRhymes').checked;
+  detectInLineRhymes = document.getElementById('checkMidRhymes').checked;
+  console.log("bruh",detectStartRhymes, detectEndRhymes,detectInLineRhymes);
   let sylPat = []
   let lineStarts = [0]
   let patterns = []
@@ -75,7 +84,7 @@ function parseText(text){
   stats.set("unique words",0)
   stats.set("syllable rhymes",[])
 
-  //splitting text into lines
+  //splitting text into words
   for (let i = 0; i < Clines.length; i++) 
   {
     linesT[i] = Clines[i].split(" ")
@@ -268,8 +277,8 @@ function parseText(text){
     for (let i = 0; i < starts.length; i++) {
       let start = starts[i]
       let line = lines[i]
-      let result = findPatterns(line,2,4).indices
-      let patterns = findPatterns(line,2,4).patterns
+      let result = findPatterns(line,minMidRhymeLength,maxMidRhymeLength).indices
+      let patterns = findPatterns(line,minMidRhymeLength,maxMidRhymeLength).patterns
       //console.log(result)
       for (let j = 0; j < result.length; j++) {
         //console.log(start + result[j])
@@ -377,10 +386,11 @@ function logResults(results, stats) {
 
       resultsDiv.appendChild(lineDiv);
   }
-  document.querySelector(".sidebar p").innerHTML += `<br></br>`
+  document.querySelector(".sidebar p").innerHTML = '';
+  document.getElementById("stats").innerHTML += `<br></br>`;
   stats.forEach((value, key) => {
-    string = ` ${key}: ${value} `
-    document.querySelector(".sidebar p").innerHTML += `<br> ${string} </br>`
+    string = ` ${key}: ${value} `;
+    document.querySelector(".sidebar p").innerHTML += `<br> ${string} </br>`;
 });
 
 

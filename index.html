@@ -1,31 +1,59 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Analysis</title>
+    <title>Rímkereső</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="top-bar">
         <h1>Rap Elemző</h1>
     </div>
+
     <div class="container">
         <div class="main-content" id="main-content">
-            <textarea id="text-input" placeholder="Enter your text here..." ></textarea>
+            <textarea id="text-input" placeholder="Enter your text here..."></textarea>
             <div id="results"></div>
         </div>
-        <div class="sidebar",z-index=-1>
+
+        <div class="sidebar">
             <button id="analyze-btn">elemzés</button>
             <button id="restart-btn">újraindítás</button>
             <button id="edit-btn">szöveg módosítása</button>
-            <input id="checkStartRhymes" type="checkbox">keresd a sor eleji rímeket</input>
-            <input id="checkEndRhymes" type="checkbox">keresd a sor végi rímeket</input>
-            <input id="checkMidRhymes" type="checkbox">keresd a sor közepi rímeket</input>
+
+            <div class="checkBoxContainer">
+                <label for="checkStartRhymes">
+                    keresd a sor eleji rímeket
+                    <input id="checkStartRhymes" type="checkbox" >
+                </label>
+
+                <label for="checkEndRhymes">
+                    keresd a sor végi rímeket
+                    <input id="checkEndRhymes" type="checkbox" >
+                </label>
+
+                <label for="checkMidRhymes">
+                    keresd a sor közepi rímeket
+                    <input id="checkMidRhymes" type="checkbox" >
+                </label>
+
+                <label for="minMidRhymeLength">
+                    Minimum sorvégi rímhossz
+                    <input id="minMidRhymeLength" type="number" min="1">
+                </label>
+
+                <label for="maxMidRhymeLength">
+                    Maximum sorvégi rímhossz
+                    <input id="maxMidRhymeLength" type="number" min="1">
+                </label>
+            </div>
+
             <p id="stats">Statisztikák</p>
         </div>
     </div>
-    <div id="results" class="hidden"></div>
+
     <script src="script.js"></script>
 </body>
 </html>
