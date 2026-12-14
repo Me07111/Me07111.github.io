@@ -16,12 +16,17 @@
         <div class="main-content" id="main-content">
             <textarea id="text-input" placeholder="Enter your text here..."></textarea>
             <div id="results"></div>
+            <div id="pattern-window">
+                <h3>Rímminták</h3>
+                <div id="pattern-stats"></div>
+            </div>
         </div>
 
         <div class="sidebar">
             <button id="analyze-btn">elemzés</button>
             <button id="restart-btn">újraindítás</button>
             <button id="edit-btn">szöveg módosítása</button>
+            <button id="patterns-btn">rímminták</button>
 
             <div class="checkBoxContainer">
                 <label for="checkStartRhymes">
@@ -48,9 +53,11 @@
                     Maximum sorvégi rímhossz
                     <input id="maxMidRhymeLength" type="number" min="1">
                 </label>
+
             </div>
 
             <p id="stats">Statisztikák</p>
+            
         </div>
     </div>
 
